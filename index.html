@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Desk: takeoff, estimate and coordination</title>
+<meta name="claude:search" content="A construction estimating and project coordination tool. Upload a PDF or image plan, set the scale, measure lengths, areas and counts, turn them into a priced estimate and printable quote, read plan notes into a scope checklist, and track RFIs, submittals, tasks and change orders with drafted follow-ups and a weekly report. Flat navy and white office-software look.">
+<meta name="description" content="Plan takeoff, estimating, scope review and project coordination for contractors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314284b'/%3E%3Cpath d='M7 23h18M7 23V9h10v14M17 14h8v9' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Site Desk</h1>
+      <p id="pname">Takeoff, estimate and project coordination in one place</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <nav id="nav">
+    <a href="#takeoff">Plan takeoff</a>
+    <a href="#estimate">Estimate</a>
+    <a href="#scope">Scope reader</a>
+    <a href="#coordination">Coordination</a>
+    <a href="#report">Weekly report</a>
+    <a href="#project">Project</a>
+  </nav>
+</header>
+<main id="main"><p class="empty">Loading…</p></main>
+<footer>Your projects stay in this browser. Nothing is sent anywhere. The sample plan, rates and items are for demonstration.</footer>
+<div class="toast" id="toast" role="status"></div>
+<div id="print"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
