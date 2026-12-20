@@ -106,3 +106,34 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 20px;font-size:13px;colo
   #print pre{white-space:pre-wrap;font:10.5pt/1.5 Inter,Arial,sans-serif}
 }
 .planwrap.pan svg#plan{touch-action:none}
+
+/* v2.1 layout fixes: stop inputs and text overlapping in tables and narrow panels */
+td input,td select{width:auto;max-width:100%}
+td input[type=date]{min-width:150px}
+td input:not([type]),td input[type=text]{width:100%;min-width:160px}
+td input[type=number]{width:90px}
+td select{min-width:90px}
+@media(min-width:601px){
+  .scroll>table.stack,.scroll>table{min-width:640px}
+  .two .scroll>table.stack{min-width:760px}
+}
+.scroll{-webkit-overflow-scrolling:touch}
+.brow{grid-template-columns:96px minmax(40px,1fr) auto}
+.brow span:last-child{white-space:nowrap;text-align:right}
+.qty{flex:none}
+.mhead input{flex:1 1 auto}
+.m label{min-width:0}
+.m .full{display:grid;gap:4px}
+.m .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.tools,.actions{row-gap:8px}
+.hint select{max-width:100%}
+.kpi{white-space:nowrap}
+.top>div:first-child{flex:1 1 260px}
+nav a{flex:none}
+.badge{display:inline-block}
+@media(max-width:600px){
+  .stack td input,.stack td select{width:100%;min-width:0}
+  .stack td span[style*="display:flex"]{justify-content:start!important}
+  .brow{grid-template-columns:84px minmax(30px,1fr) auto}
+  .form{grid-template-columns:minmax(0,1fr)}
+}

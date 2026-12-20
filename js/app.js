@@ -276,12 +276,12 @@ function mCard(m){
   let extra='';
   if(q.base.u==='sf'&&c?.unit==='cy')extra=`<label>Depth (in)<input type="number" step="0.5" min="0" data-f="depth" data-id="${m.id}" value="${esc(m.depth??4)}"></label>`;
   else if(q.base.u==='lf'&&c?.unit==='sf')extra=`<label>Height (ft)<input type="number" step="0.5" min="0" data-f="height" data-id="${m.id}" value="${esc(m.height??8)}"></label>`;
-  else if(q.base.u==='lf'&&c?.unit==='cy')extra=`<label>Width × depth (in)<span style="display:flex;gap:4px"><input type="number" data-f="width" data-id="${m.id}" value="${esc(m.width??12)}"><input type="number" data-f="depth" data-id="${m.id}" value="${esc(m.depth??8)}"></span></label>`;
+  else if(q.base.u==='lf'&&c?.unit==='cy')extra=`<div class="pair"><label>Width (in)<input type="number" data-f="width" data-id="${m.id}" value="${esc(m.width??12)}"></label><label>Depth (in)<input type="number" data-f="depth" data-id="${m.id}" value="${esc(m.depth??8)}"></label></div>`;
   const base=q.base.u!==q.u?`<span class="note">${num(q.base.v)} ${q.base.u} measured</span>`:'';
   const mismatch=c&&c.unit!==q.u?`<span class="note" style="color:var(--red)">This item is priced per ${c.unit}. Pick an item that matches a ${m.type==='count'?'count':m.type==='line'?'length':'area'}.</span>`:'';
   return `<div class="m${m.id===S.sel?' sel':''}" data-pick="${m.id}">
    <div class="mhead"><input aria-label="Measurement name" data-f="label" data-id="${m.id}" value="${esc(m.label)}"><span class="qty">${num(q.v,dp(q.u))} ${q.u}</span><button class="x" data-del="${m.id}" aria-label="Delete measurement">✕</button></div>
-   <div class="${extra?'row2':''}"><label>Price as<select data-f="item" data-id="${m.id}">${opts}</select></label>${extra}</div>${base}${mismatch}
+   <div class="full"><label>Price as<select data-f="item" data-id="${m.id}">${opts}</select></label>${extra}</div>${base}${mismatch}
    <div><button class="sm" data-dup="${m.id}">Duplicate</button></div></div>`;
 }
 function vTakeoff(){
