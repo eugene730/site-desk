@@ -253,7 +253,7 @@ function planInner(){
   const ms=S.meas.filter(m=>(m.page||1)===(S.plan.page||1)).map(m=>{
     const sel=m.id===S.sel,pts=m.pts.map(q=>q.join(',')).join(' '),op=S.sel&&!sel?.3:1,id=`data-mid="${m.id}"`;
     let g='';
-    if(m.type==='area') g=`<polygon ${id} points="${pts}" fill="${sel?'rgba(29,95,209,.28)':'rgba(29,95,209,.10)'}" stroke="#1d5fd1" stroke-width="${sel?2.4:1.4}" vector-effect="non-scaling-stroke"/>`;
+    if(m.type==='area') g=`<polygon ${id} points="${pts}" fill="${sel?'rgba(29,95,209,.28)':'rgba(29,95,209,.05)'}" stroke="#1d5fd1" stroke-width="${sel?2.4:1.4}" vector-effect="non-scaling-stroke"/>`;
     else if(m.type==='line') g=`<polyline ${id} points="${pts}" fill="none" stroke="#1d5fd1" stroke-width="${sel?4:2.4}" vector-effect="non-scaling-stroke"/><polyline ${id} points="${pts}" fill="none" stroke="transparent" stroke-width="${k*14}"/>`;
     else g=m.pts.map((q,i)=>`<g ${id}><circle cx="${q[0]}" cy="${q[1]}" r="${k*8}" fill="#b3261e"/><text x="${q[0]}" y="${q[1]+k*3}" font-size="${k*9}" fill="#fff" text-anchor="middle" font-family="Inter,Arial" font-weight="700">${i+1}</text></g>`).join('');
     let lab='';
